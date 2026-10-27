@@ -9,7 +9,7 @@ Mühendislik Ekonomisi ve Yönetim ve Organizasyon derslerinin **yalnızca söze
 - Ders, konu ve soru kaynağı filtreli süreli deneme.
 - Mobil uyumlu arayüz, tarayıcıda kayıt, hesap ve cihazlar arası senkronizasyon kodu.
 
-**Yerel uygulama hazırdır. Canlı Supabase projesi bağlanmadığı için hesap girişi ve gerçek cihazlar arası senkronizasyon henüz etkin veya uçtan uca doğrulanmış değildir.** Bulut olmadan öğrenme, soru çözme ve yerel kayıt çalışır. Arayüz bu durumu açıkça gösterir.
+**Yerel uygulama ve Supabase veritabanı hazırdır.** Bu bilgisayarda gerçek proje bağlantısı `.env.local` dosyasına eklendi. Gerçek veritabanında kullanıcıya özel okuma/ekleme kuralları ve API bağlantısı doğrulandı. Vercel hesabı yeniden giriş istediğinden dağıtım henüz yapılamadı; gerçek kullanıcı girişi ve cihazlar arası senkronizasyonun uçtan uca testi bekliyor. Güncel proje bilgileri ve kalan işler: [Dağıtım durumu](docs/DEPLOYMENT.md).
 
 ## Bilgisayarında aç
 
@@ -41,6 +41,8 @@ npm start
 ## Hesap ve senkronizasyonu etkinleştir
 
 Supabase Auth + Postgres kullanılır. Ücretli yapay zekâ anahtarı gerekmez.
+
+Bu uygulamanın Supabase projesi zaten oluşturuldu: `erefvevmnrzvhtgbvenz`. Yeni proje oluşturmadan önce [dağıtım durumuna](docs/DEPLOYMENT.md) bak. Aşağıdaki adımlar sıfırdan bağımsız kurulum içindir.
 
 1. [Supabase](https://supabase.com/dashboard)'de sana ait bir proje oluştur.
 2. **SQL Editor**'de [supabase/schema.sql](supabase/schema.sql) içeriğini çalıştır. Tablo ve her hesabın yalnızca kendi kayıtlarını okuyup ekleyebilmesini sağlayan kurallar kurulur.
@@ -85,7 +87,7 @@ npm run typecheck
 npm run build
 ```
 
-9 otomatik test; içerik kimlikleri ve kaynak bağlantıları, olay birleştirme, hesap anahtarlarının ayrılması, yanlışın doğru tekrarla düzelmesi, tekrar süreleri ve bozuk veri reddini kontrol eder. Tarayıcıda konu tamamlama/kaydetme, klasik cevap karşılaştırma, yanlış → doğru tekrar akışı, sayfa yenilemesiyle kayıt, deneme sonucu, kart tekrarı ve kavram araması doğrulandı. 390 px telefon görünümünde yatay taşma veya konsol hatası görülmedi. Gerçek Supabase bağlantısı yukarıdaki adımlardan sonra ayrıca sınanmalıdır.
+9 otomatik test; içerik kimlikleri ve kaynak bağlantıları, olay birleştirme, hesap anahtarlarının ayrılması, yanlışın doğru tekrarla düzelmesi, tekrar süreleri ve bozuk veri reddini kontrol eder. Tarayıcıda konu tamamlama/kaydetme, klasik cevap karşılaştırma, yanlış → doğru tekrar akışı, sayfa yenilemesiyle kayıt, deneme sonucu, kart tekrarı ve kavram araması doğrulandı. 390 px telefon görünümünde yatay taşma veya konsol hatası görülmedi. Ayrıca gerçek Supabase veritabanında iki hesabın ayrılması, başka hesap adına eklemenin engellenmesi ve yinelenen kaydın yok sayılması test edildi. Auth ayarları API'si 200, oturumsuz kayıt okuma isteği 401 döndü. Gerçek kullanıcı girişi ve cihazlar arası senkronizasyon uçtan uca henüz sınanmadı.
 
 ## Kaynak kodu
 
